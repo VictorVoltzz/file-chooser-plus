@@ -1,0 +1,158 @@
+# xdg-desktop-portal-filechooserplus (template)
+msgid ""
+msgstr ""
+"Project-Id-Version: xdg-desktop-portal-filechooserplus\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr ""
+
+msgid "Forward"
+msgstr ""
+
+msgid "Parent folder"
+msgstr ""
+
+msgid "Icons"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Zoom (Ctrl + mouse wheel)"
+msgstr ""
+
+msgid "Filter by name…"
+msgstr ""
+
+msgid "Show hidden files (Ctrl+H)"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "New folder name"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Modified"
+msgstr ""
+
+#, c-format
+msgid "Choose the destination folder for %d file(s)"
+msgstr ""
+
+#, c-format
+msgid "The file “%s” already exists. Replace it?"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "_Select"
+msgstr ""
+
+
+msgid "All Files"
+msgstr ""
+
+msgid "All files"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Invalid name"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Copy location"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Show hidden files"
+msgstr ""
+
+#, c-format
+msgid "Delete “%s” permanently? This cannot be undone."
+msgstr ""
+
+#, c-format
+msgid "Delete %d items permanently? This cannot be undone."
+msgstr ""
+
+msgid "Show preview panel (F11)"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Dimensions"
+msgstr ""
+
+msgid "Select a file to preview"
+msgstr ""
+
+msgid "Double-click to type a path (Ctrl+L)"
+msgstr ""
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
+msgid "%d item selected"
+msgid_plural "%d items selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Places"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Devices"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Unmount"
+msgstr ""
+
+msgid "Remove from favorites"
+msgstr ""
+
+msgid "Add to favorites"
+msgstr ""
+
+msgid "Add this folder to favorites"
+msgstr ""

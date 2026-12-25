@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=File Chooser Plus Settings
+Comment=Configure the File Chooser Plus file chooser
+Exec=filechooserplus-settings
+Icon=system-file-manager
+Categories=Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;
+OnlyShowIn=XFCE;

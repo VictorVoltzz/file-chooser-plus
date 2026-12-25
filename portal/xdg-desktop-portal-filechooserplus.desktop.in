@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=File Chooser Plus
+Comment=GTK file chooser portal backend
+Icon=document-open
+Exec=@LIBEXECDIR@/xdg-desktop-portal-filechooserplus
+NoDisplay=true
+StartupNotify=false
+StartupWMClass=xdg-desktop-portal-filechooserplus

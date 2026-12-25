@@ -1,0 +1,132 @@
+# filechooserplus@VictorVolt (template)
+msgid ""
+msgstr ""
+"Project-Id-Version: filechooserplus@VictorVolt\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "General"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Places"
+msgstr ""
+
+msgid "Integration"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Sorting and items"
+msgstr ""
+
+msgid "Side panel"
+msgstr ""
+
+msgid "Make GTK apps launched from Cinnamon use the portal (GTK_USE_PORTAL=1)"
+msgstr ""
+
+msgid "Without this, native GTK3 apps use GTK's built-in file chooser. Applies to apps started after enabling."
+msgstr ""
+
+msgid "Initial dialog width"
+msgstr ""
+
+msgid "Initial dialog height"
+msgstr ""
+
+msgid "Default view"
+msgstr ""
+
+msgid "Icons (grid)"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Default icon/thumbnail size"
+msgstr ""
+
+msgid "Remember view settings (view, zoom, hidden files, sorting)"
+msgstr ""
+
+msgid "Show image thumbnails (and video/PDF if a thumbnailer is available)"
+msgstr ""
+
+msgid "Don't generate thumbnails for images larger than"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Modification date"
+msgstr ""
+
+msgid "Descending order"
+msgstr ""
+
+msgid "Folders first"
+msgstr ""
+
+msgid "Show hidden files by default"
+msgstr ""
+
+msgid "List mounted drives/partitions (e.g. /mnt/hd2) directly in the side panel"
+msgstr ""
+
+msgid "Includes fstab disks that gvfs hides, without opening \"Other Locations\"."
+msgstr ""
+
+msgid "Show custom folder icons set in Nemo (e.g. image thumbnails on folders)"
+msgstr ""
+
+msgid "Uses the custom icon Nemo stores for each folder."
+msgstr ""
+
+msgid "File Chooser Plus"
+msgstr ""
+
+msgid "GTK file chooser with zoom, thumbnails and drives in the side panel (filechooserplus portal backend). Disabling it restores the default chooser. This extension may require restarting the session or the computer to take effect."
+msgstr ""
+
+
+msgid "Show the preview panel by default"
+msgstr ""
+
+msgid "You can also toggle it inside the dialog (F11)."
+msgstr ""
+
+msgid "Side panel order"
+msgstr ""
+
+msgid "Order of the sections (Places, Favorites, Devices) in the dialog's side panel."
+msgstr ""
+
+msgid "Places → Favorites → Devices"
+msgstr ""
+
+msgid "Places → Devices → Favorites"
+msgstr ""
+
+msgid "Favorites → Places → Devices"
+msgstr ""
+
+msgid "Favorites → Devices → Places"
+msgstr ""
+
+msgid "Devices → Places → Favorites"
+msgstr ""
+
+msgid "Devices → Favorites → Places"
+msgstr ""

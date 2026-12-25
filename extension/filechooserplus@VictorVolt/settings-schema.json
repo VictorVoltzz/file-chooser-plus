@@ -1,0 +1,190 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "general",
+      "view",
+      "places"
+    ],
+    "general": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "sys"
+      ]
+    },
+    "view": {
+      "type": "page",
+      "title": "View",
+      "sections": [
+        "look",
+        "sorting"
+      ]
+    },
+    "places": {
+      "type": "page",
+      "title": "Places",
+      "sections": [
+        "mounts"
+      ]
+    },
+    "sys": {
+      "type": "section",
+      "title": "Integration",
+      "keys": [
+        "set_gtk_use_portal",
+        "dialog_width",
+        "dialog_height"
+      ]
+    },
+    "look": {
+      "type": "section",
+      "title": "Appearance",
+      "keys": [
+        "default_view",
+        "default_icon_size",
+        "remember_view",
+        "thumbnails",
+        "thumbnail_max_mb",
+        "show_preview",
+        "nemo_custom_icons"
+      ]
+    },
+    "sorting": {
+      "type": "section",
+      "title": "Sorting and items",
+      "keys": [
+        "sort_by",
+        "sort_descending",
+        "folders_first",
+        "show_hidden"
+      ]
+    },
+    "mounts": {
+      "type": "section",
+      "title": "Side panel",
+      "keys": [
+        "sidebar_order",
+        "show_all_mounts"
+      ]
+    }
+  },
+  "set_gtk_use_portal": {
+    "type": "switch",
+    "default": true,
+    "description": "Make GTK apps launched from Cinnamon use the portal (GTK_USE_PORTAL=1)",
+    "tooltip": "Without this, native GTK3 apps use GTK's built-in file chooser. Applies to apps started after enabling."
+  },
+  "dialog_width": {
+    "type": "spinbutton",
+    "default": 1000,
+    "min": 600,
+    "max": 3000,
+    "step": 20,
+    "units": "px",
+    "description": "Initial dialog width"
+  },
+  "dialog_height": {
+    "type": "spinbutton",
+    "default": 640,
+    "min": 400,
+    "max": 2000,
+    "step": 20,
+    "units": "px",
+    "description": "Initial dialog height"
+  },
+  "default_view": {
+    "type": "combobox",
+    "default": "icons",
+    "description": "Default view",
+    "options": {
+      "Icons (grid)": "icons",
+      "List": "list"
+    }
+  },
+  "default_icon_size": {
+    "type": "scale",
+    "default": 96,
+    "min": 32,
+    "max": 256,
+    "step": 8,
+    "description": "Default icon/thumbnail size"
+  },
+  "remember_view": {
+    "type": "switch",
+    "default": true,
+    "description": "Remember view settings (view, zoom, hidden files, sorting)"
+  },
+  "thumbnails": {
+    "type": "switch",
+    "default": true,
+    "description": "Show image thumbnails (and video/PDF if a thumbnailer is available)"
+  },
+  "thumbnail_max_mb": {
+    "type": "spinbutton",
+    "default": 64,
+    "min": 1,
+    "max": 1024,
+    "step": 8,
+    "units": "MB",
+    "description": "Don't generate thumbnails for images larger than",
+    "dependency": "thumbnails"
+  },
+  "sort_by": {
+    "type": "combobox",
+    "default": "name",
+    "description": "Sort by",
+    "options": {
+      "Name": "name",
+      "Size": "size",
+      "Modification date": "modified"
+    }
+  },
+  "sort_descending": {
+    "type": "switch",
+    "default": false,
+    "description": "Descending order"
+  },
+  "folders_first": {
+    "type": "switch",
+    "default": true,
+    "description": "Folders first"
+  },
+  "show_hidden": {
+    "type": "switch",
+    "default": false,
+    "description": "Show hidden files by default"
+  },
+  "show_all_mounts": {
+    "type": "switch",
+    "default": true,
+    "description": "List mounted drives/partitions (e.g. /mnt/hd2) directly in the side panel",
+    "tooltip": "Includes fstab disks that gvfs hides, without opening \"Other Locations\"."
+  },
+  "nemo_custom_icons": {
+    "type": "switch",
+    "default": true,
+    "description": "Show custom folder icons set in Nemo (e.g. image thumbnails on folders)",
+    "tooltip": "Uses the custom icon Nemo stores for each folder."
+  },
+  "show_preview": {
+    "type": "switch",
+    "default": false,
+    "description": "Show the preview panel by default",
+    "tooltip": "You can also toggle it inside the dialog (F11)."
+  },
+  "sidebar_order": {
+    "type": "combobox",
+    "default": "places,favorites,devices",
+    "description": "Side panel order",
+    "tooltip": "Order of the sections (Places, Favorites, Devices) in the dialog's side panel.",
+    "options": {
+      "Places → Favorites → Devices": "places,favorites,devices",
+      "Places → Devices → Favorites": "places,devices,favorites",
+      "Favorites → Places → Devices": "favorites,places,devices",
+      "Favorites → Devices → Places": "favorites,devices,places",
+      "Devices → Places → Favorites": "devices,places,favorites",
+      "Devices → Favorites → Places": "devices,favorites,places"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+# xdg-desktop-portal-filechooserplus (pt_BR)
+msgid ""
+msgstr ""
+"Project-Id-Version: xdg-desktop-portal-filechooserplus\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Forward"
+msgstr "Avançar"
+
+msgid "Parent folder"
+msgstr "Pasta acima"
+
+msgid "Icons"
+msgstr "Ícones"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Zoom (Ctrl + mouse wheel)"
+msgstr "Zoom (Ctrl + roda do mouse)"
+
+msgid "Filter by name…"
+msgstr "Filtrar por nome…"
+
+msgid "Show hidden files (Ctrl+H)"
+msgstr "Mostrar arquivos ocultos (Ctrl+H)"
+
+msgid "New folder"
+msgstr "Nova pasta"
+
+msgid "New folder name"
+msgstr "Nome da nova pasta"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Modified"
+msgstr "Modificado"
+
+#, c-format
+msgid "Choose the destination folder for %d file(s)"
+msgstr "Escolha a pasta de destino para %d arquivo(s)"
+
+#, c-format
+msgid "The file “%s” already exists. Replace it?"
+msgstr "O arquivo «%s» já existe. Deseja substituí-lo?"
+
+msgid "Replace"
+msgstr "Substituir"
+
+msgid "_Select"
+msgstr "_Selecionar"
+
+
+msgid "All Files"
+msgstr "Todos os arquivos"
+
+msgid "All files"
+msgstr "Todos os arquivos"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Rename…"
+msgstr "Renomear…"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Invalid name"
+msgstr "Nome inválido"
+
+msgid "Move to Trash"
+msgstr "Mover para a lixeira"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Copy location"
+msgstr "Copiar caminho"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Show hidden files"
+msgstr "Mostrar arquivos ocultos"
+
+#, c-format
+msgid "Delete “%s” permanently? This cannot be undone."
+msgstr "Excluir «%s» permanentemente? Isso não pode ser desfeito."
+
+#, c-format
+msgid "Delete %d items permanently? This cannot be undone."
+msgstr "Excluir %d itens permanentemente? Isso não pode ser desfeito."
+
+msgid "Show preview panel (F11)"
+msgstr "Mostrar painel de pré-visualização (F11)"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Dimensions"
+msgstr "Dimensões"
+
+msgid "Select a file to preview"
+msgstr "Selecione um arquivo para visualizar"
+
+msgid "Double-click to type a path (Ctrl+L)"
+msgstr "Clique duplo para digitar um caminho (Ctrl+L)"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d item"
+msgstr[1] "%d itens"
+
+#, c-format
+msgid "%d item selected"
+msgid_plural "%d items selected"
+msgstr[0] "%d item selecionado"
+msgstr[1] "%d itens selecionados"
+
+msgid "Places"
+msgstr "Locais"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Computer"
+msgstr "Computador"
+
+msgid "Home"
+msgstr "Pasta pessoal"
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid "Remove from favorites"
+msgstr "Remover dos favoritos"
+
+msgid "Add to favorites"
+msgstr "Adicionar aos favoritos"
+
+msgid "Add this folder to favorites"
+msgstr "Adicionar esta pasta aos favoritos"

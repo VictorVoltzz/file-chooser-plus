@@ -1,0 +1,132 @@
+# filechooserplus@VictorVolt (pt_BR)
+msgid ""
+msgstr ""
+"Project-Id-Version: filechooserplus@VictorVolt\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "View"
+msgstr "Visualização"
+
+msgid "Places"
+msgstr "Locais"
+
+msgid "Integration"
+msgstr "Integração"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Sorting and items"
+msgstr "Ordenação e itens"
+
+msgid "Side panel"
+msgstr "Painel lateral"
+
+msgid "Make GTK apps launched from Cinnamon use the portal (GTK_USE_PORTAL=1)"
+msgstr "Fazer apps GTK abertos pelo Cinnamon usarem o portal (GTK_USE_PORTAL=1)"
+
+msgid "Without this, native GTK3 apps use GTK's built-in file chooser. Applies to apps started after enabling."
+msgstr "Sem isso, apps GTK3 nativos usam o seletor interno do GTK. Vale para apps iniciados depois de ativar."
+
+msgid "Initial dialog width"
+msgstr "Largura inicial do diálogo"
+
+msgid "Initial dialog height"
+msgstr "Altura inicial do diálogo"
+
+msgid "Default view"
+msgstr "Visualização padrão"
+
+msgid "Icons (grid)"
+msgstr "Ícones (grade)"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Default icon/thumbnail size"
+msgstr "Tamanho padrão dos ícones/miniaturas"
+
+msgid "Remember view settings (view, zoom, hidden files, sorting)"
+msgstr "Lembrar preferências de exibição (visualização, zoom, arquivos ocultos, ordenação)"
+
+msgid "Show image thumbnails (and video/PDF if a thumbnailer is available)"
+msgstr "Mostrar miniaturas de imagens (e vídeos/PDFs se houver thumbnailer)"
+
+msgid "Don't generate thumbnails for images larger than"
+msgstr "Não gerar miniatura de imagens maiores que"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Modification date"
+msgstr "Data de modificação"
+
+msgid "Descending order"
+msgstr "Ordem decrescente"
+
+msgid "Folders first"
+msgstr "Pastas primeiro"
+
+msgid "Show hidden files by default"
+msgstr "Mostrar arquivos ocultos por padrão"
+
+msgid "List mounted drives/partitions (e.g. /mnt/hd2) directly in the side panel"
+msgstr "Listar HDs/partições montados (ex.: /mnt/hd2) direto na lateral"
+
+msgid "Includes fstab disks that gvfs hides, without opening \"Other Locations\"."
+msgstr "Inclui discos do fstab que o gvfs esconde, sem precisar abrir \"Outros locais\"."
+
+msgid "Show custom folder icons set in Nemo (e.g. image thumbnails on folders)"
+msgstr "Mostrar ícones de pasta personalizados do Nemo (ex.: miniaturas de imagens sobre pastas)"
+
+msgid "Uses the custom icon Nemo stores for each folder."
+msgstr "Usa o ícone personalizado que o Nemo guarda para cada pasta."
+
+msgid "File Chooser Plus"
+msgstr "File Chooser Plus"
+
+msgid "GTK file chooser with zoom, thumbnails and drives in the side panel (filechooserplus portal backend). Disabling it restores the default chooser. This extension may require restarting the session or the computer to take effect."
+msgstr "Seletor de arquivos GTK com zoom, miniaturas e dispositivos na lateral (backend de portal filechooserplus). Ao desativar, volta ao seletor padrão. Essa extensão pode requerer reiniciar a sessão ou o computador para entrar em efeito."
+
+
+msgid "Show the preview panel by default"
+msgstr "Mostrar o painel de pré-visualização por padrão"
+
+msgid "You can also toggle it inside the dialog (F11)."
+msgstr "Você também pode alternar dentro do diálogo (F11)."
+
+msgid "Side panel order"
+msgstr "Ordem do painel lateral"
+
+msgid "Order of the sections (Places, Favorites, Devices) in the dialog's side panel."
+msgstr "Ordem das seções (Locais, Favoritos, Dispositivos) no painel lateral do diálogo."
+
+msgid "Places → Favorites → Devices"
+msgstr "Locais → Favoritos → Dispositivos"
+
+msgid "Places → Devices → Favorites"
+msgstr "Locais → Dispositivos → Favoritos"
+
+msgid "Favorites → Places → Devices"
+msgstr "Favoritos → Locais → Dispositivos"
+
+msgid "Favorites → Devices → Places"
+msgstr "Favoritos → Dispositivos → Locais"
+
+msgid "Devices → Places → Favorites"
+msgstr "Dispositivos → Locais → Favoritos"
+
+msgid "Devices → Favorites → Places"
+msgstr "Dispositivos → Favoritos → Locais"

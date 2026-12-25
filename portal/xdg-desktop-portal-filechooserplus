@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""
+xdg-desktop-portal-filechooserplus
+
+Backend de portal (org.freedesktop.impl.portal.FileChooser). Este processo só fala D-Bus: assume o nome
+imediatamente e carrega o GTK (xdg_desktop_portal_filechooserplus_ui) sob demanda, no primeiro diálogo.
+Assim a ativação pelo xdg-desktop-portal nunca fica esperando a inicialização gráfica.
+
+Log: stderr (journal, se rodando como serviço do systemd) e ~/.cache/xdg-desktop-portal-filechooserplus.log
+"""
+import os
+import sys
+import time
+import signal
+import traceback
+
+T0 = time.monotonic()
+LOG_FILE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
+                        "xdg-desktop-portal-filechooserplus.log")
+
+
+def log(msg):
+    line = "[fcp %s +%.2fs pid %d] %s" % (time.strftime("%H:%M:%S"), time.monotonic() - T0, os.getpid(), msg)
+    print(line, file=sys.stderr, flush=True)
+    try:
+        os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+        if os.path.exists(LOG_FILE) and os.path.getsize(LOG_FILE) > 256 * 1024:
+            os.replace(LOG_FILE, LOG_FILE + ".old")
+        with open(LOG_FILE, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except OSError:
+        pass
+
+
+import gi  # noqa: E402
+from gi.repository import Gio, GLib  # noqa: E402
+
+BUS_NAME = "org.freedesktop.impl.portal.desktop.filechooserplus"
+OBJ_PATH = "/org/freedesktop/portal/desktop"
+IDLE_QUIT_SECONDS = 120
+
+FC_XML = """
+<node>
+  <interface name='org.freedesktop.impl.portal.FileChooser'>
+    <method name='OpenFile'>
+      <arg type='o' name='handle' direction='in'/>
+      <arg type='s' name='app_id' direction='in'/>
+      <arg type='s' name='parent_window' direction='in'/>
+      <arg type='s' name='title' direction='in'/>
+      <arg type='a{sv}' name='options' direction='in'/>
+      <arg type='u' name='response' direction='out'/>
+      <arg type='a{sv}' name='results' direction='out'/>
+    </method>
+    <method name='SaveFile'>
+      <arg type='o' name='handle' direction='in'/>
+      <arg type='s' name='app_id' direction='in'/>
+      <arg type='s' name='parent_window' direction='in'/>
+      <arg type='s' name='title' direction='in'/>
+      <arg type='a{sv}' name='options' direction='in'/>
+      <arg type='u' name='response' direction='out'/>
+      <arg type='a{sv}' name='results' direction='out'/>
+    </method>
+    <method name='SaveFiles'>
+      <arg type='o' name='handle' direction='in'/>
+      <arg type='s' name='app_id' direction='in'/>
+      <arg type='s' name='parent_window' direction='in'/>
+      <arg type='s' name='title' direction='in'/>
+      <arg type='a{sv}' name='options' direction='in'/>
+      <arg type='u' name='response' direction='out'/>
+      <arg type='a{sv}' name='results' direction='out'/>
+    </method>
+  </interface>
+</node>
+"""
+
+REQ_XML = """
+<node>
+  <interface name='org.freedesktop.impl.portal.Request'>
+    <method name='Close'/>
+  </interface>
+</node>
+"""
+
+
+class Portal:
+    def __init__(self, loop):
+        self.loop = loop
+        self.conn = None
+        self.ui = None
+        self.active = set()
+        self.fc_info = Gio.DBusNodeInfo.new_for_xml(FC_XML).interfaces[0]
+        self.req_info = Gio.DBusNodeInfo.new_for_xml(REQ_XML).interfaces[0]
+        GLib.timeout_add_seconds(30, self._idle_check)
+        self.idle_ticks = 0
+
+    def own(self):
+        Gio.bus_own_name(Gio.BusType.SESSION, BUS_NAME, Gio.BusNameOwnerFlags.NONE,
+                         self._on_bus, self._on_acquired, self._on_lost)
+
+    def _on_bus(self, conn, name):
+        self.conn = conn
+        conn.register_object(OBJ_PATH, self.fc_info, self._on_call, None, None)
+
+    def _on_acquired(self, conn, name):
+        log("nome D-Bus adquirido: %s (GTK ainda não carregado)" % name)
+
+    def _on_lost(self, conn, name):
+        log("nome D-Bus perdido/indisponível: %s" % name)
+        self.loop.quit()
+
+    def _load_ui(self):
+        if self.ui is None:
+            t = time.monotonic()
+            log("carregando GTK e a interface...")
+            sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+            import xdg_desktop_portal_filechooserplus_ui as ui
+            from gi.repository import Gdk
+            if Gdk.Display.get_default() is None:
+                raise RuntimeError("sem display gráfico (DISPLAY=%r WAYLAND_DISPLAY=%r)" % (
+                    os.environ.get("DISPLAY"), os.environ.get("WAYLAND_DISPLAY")))
+            self.ui = ui
+            log("GTK carregado em %.2fs" % (time.monotonic() - t))
+        return self.ui
+
+    def _idle_check(self):
+        if self.active:
+            self.idle_ticks = 0
+        else:
+            self.idle_ticks += 30
+            if self.idle_ticks >= IDLE_QUIT_SECONDS:
+                self.loop.quit()
+        return True
+
+    def _on_call(self, conn, sender, path, iface, method, params, inv):
+        try:
+            handle, app_id, parent, title, options = params.unpack()
+            kind = {"OpenFile": "open", "SaveFile": "save", "SaveFiles": "savefiles"}[method]
+            win = self._load_ui().Chooser(kind, title, options, parent, None)
+        except Exception:
+            log("erro ao abrir o diálogo:\n" + traceback.format_exc())
+            inv.return_value(GLib.Variant("(ua{sv})", (2, {})))
+            return
+
+        req_id = [0]
+
+        def done(response, results):
+            self.active.discard(win)
+            if req_id[0]:
+                conn.unregister_object(req_id[0])
+                req_id[0] = 0
+            try:
+                inv.return_value(GLib.Variant("(ua{sv})", (response, results)))
+            except Exception:
+                log("erro ao responder:\n" + traceback.format_exc())
+
+        win.done_cb = done
+
+        def on_req(c, s, p, i, m, pa, rinv):
+            win.finish(2, None)
+            rinv.return_value(None)
+
+        try:
+            req_id[0] = conn.register_object(handle, self.req_info, on_req, None, None)
+        except Exception:
+            req_id[0] = 0
+        self.active.add(win)
+        win.show_all()
+        win.present()
+
+
+def main():
+    GLib.set_prgname("xdg-desktop-portal-filechooserplus")  # app-id/WM_CLASS = nome do .desktop
+    GLib.set_application_name("File Chooser Plus")
+    log("iniciando; env: " + " ".join("%s=%s" % (k, os.environ.get(k, "-")) for k in
+        ("DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "XDG_CURRENT_DESKTOP", "GTK_USE_PORTAL")))
+    # O backend é o próprio portal: se herdar GTK_USE_PORTAL/GIO_USE_PORTAL (ex.: definido na sessão para os
+    # apps), o GTK/GIO dele tentaria falar com o xdg-desktop-portal que está esperando por ele.
+    for var in ("GTK_USE_PORTAL", "GIO_USE_PORTAL"):
+        os.environ.pop(var, None)
+    loop = GLib.MainLoop()
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+    signal.signal(signal.SIGTERM, signal.SIG_DFL)
+    Portal(loop).own()
+    loop.run()
+    log("encerrando")
+
+
+if __name__ == "__main__":
+    main()

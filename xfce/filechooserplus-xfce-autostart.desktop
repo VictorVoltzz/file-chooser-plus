@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=File Chooser Plus (Xfce integration)
+Comment=Re-apply the File Chooser Plus portal integration at login
+Exec=filechooserplus-xfce apply
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

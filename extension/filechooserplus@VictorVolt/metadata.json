@@ -1,0 +1,16 @@
+{
+  "uuid": "filechooserplus@VictorVolt",
+  "name": "File Chooser Plus",
+  "description": "GTK file chooser with zoom, thumbnails and drives in the side panel (filechooserplus portal backend). Disabling it restores the default chooser. This extension may require restarting the session or the computer to take effect.",
+  "version": "1.2",
+  "cinnamon-version": [
+    "5.4",
+    "5.6",
+    "5.8",
+    "6.0",
+    "6.2",
+    "6.4",
+    "6.6"
+  ],
+  "max-instances": 1
+}

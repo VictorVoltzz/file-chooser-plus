@@ -1,0 +1,13 @@
+[Unit]
+Description=Portal service (File Chooser Plus implementation)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=|WAYLAND_DISPLAY
+ConditionEnvironment=|DISPLAY
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.filechooserplus
+ExecStart=@LIBEXECDIR@/xdg-desktop-portal-filechooserplus
+Restart=on-failure
+Slice=session.slice

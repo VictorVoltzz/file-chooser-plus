@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.filechooserplus
+Exec=@LIBEXECDIR@/xdg-desktop-portal-filechooserplus
+SystemdService=xdg-desktop-portal-filechooserplus.service
